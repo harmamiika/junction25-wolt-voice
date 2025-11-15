@@ -1,7 +1,11 @@
 import { Link } from 'react-router-dom';
+import { useState } from 'react';
 import '../styles/VoiceInputScreen.css';
 
 function VoiceInputScreen() {
+  const [priceRange, setPriceRange] = useState('any');
+  const [deliveryTime, setDeliveryTime] = useState('any');
+
   return (
     <div className="voice-input-screen">
       {/* Voice input modal */}
@@ -14,6 +18,57 @@ function VoiceInputScreen() {
             </svg>
           </div>
           <p className="voice-prompt">What's your situation?</p>
+          
+          {/* Filter buttons */}
+          <div className="filter-section">
+            <div className="filter-row">
+              <span className="filter-label">Price range:</span>
+              <div className="filter-buttons">
+                <button
+                  className={`filter-button ${priceRange === 'any' ? 'active' : ''}`}
+                  onClick={(e) => { e.preventDefault(); setPriceRange('any'); }}
+                >
+                  any
+                </button>
+                <button
+                  className={`filter-button ${priceRange === 'low' ? 'active' : ''}`}
+                  onClick={(e) => { e.preventDefault(); setPriceRange('low'); }}
+                >
+                  low
+                </button>
+                <button
+                  className={`filter-button ${priceRange === 'medium' ? 'active' : ''}`}
+                  onClick={(e) => { e.preventDefault(); setPriceRange('medium'); }}
+                >
+                  medium
+                </button>
+              </div>
+            </div>
+            
+            <div className="filter-row">
+              <span className="filter-label">Delivery time:</span>
+              <div className="filter-buttons">
+                <button
+                  className={`filter-button ${deliveryTime === 'any' ? 'active' : ''}`}
+                  onClick={(e) => { e.preventDefault(); setDeliveryTime('any'); }}
+                >
+                  any
+                </button>
+                <button
+                  className={`filter-button ${deliveryTime === 'short' ? 'active' : ''}`}
+                  onClick={(e) => { e.preventDefault(); setDeliveryTime('short'); }}
+                >
+                  short
+                </button>
+                <button
+                  className={`filter-button ${deliveryTime === 'medium' ? 'active' : ''}`}
+                  onClick={(e) => { e.preventDefault(); setDeliveryTime('medium'); }}
+                >
+                  medium
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </Link>
 
